@@ -1,0 +1,11 @@
+{
+  "songId": "01_LowBatteryGirl",
+  "title": "1% Low Battery Girl (I Need a Charge)",
+  "artist": "Custom Level 01",
+  "audioFile": "audio.mp3",
+  "coverFile": "cover.png",
+  "bpm": 124.0,
+  "durationSec": 78.0,
+  "easyStars": 2,
+  "hardStars": 5
+}

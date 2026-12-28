@@ -1,0 +1,282 @@
+{
+	"version": "1.0",
+	"songId": "01_LowBatteryGirl",
+	"difficulty": "Easy",
+	"stars": 2,
+	"bpm": 124,
+	"firstBeatOffsetSec": 0,
+	"perfectWindowMs": 95,
+	"bpmChanges": [],
+	"phrases": [
+		{
+			"id": 1,
+			"startBeat": 8,
+			"speedMult": 1,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 2,
+			"startBeat": 16,
+			"speedMult": 1,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 3,
+			"startBeat": 24,
+			"speedMult": 1,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				1,
+				0,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 4,
+			"startBeat": 32,
+			"speedMult": 1,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 5,
+			"startBeat": 40,
+			"speedMult": 1,
+			"type": "Hold",
+			"holdBeats": 2,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "! 长按! 进度条充满就松手!",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 6,
+			"startBeat": 52,
+			"speedMult": 1,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				0,
+				1,
+				0,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 7,
+			"startBeat": 60,
+			"speedMult": 1,
+			"type": "Hold",
+			"holdBeats": 2,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "! 长按! 进度条充满就松手!",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 8,
+			"startBeat": 72,
+			"speedMult": 2,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "! 即将加速",
+			"warningLeadBeats": 4
+		},
+		{
+			"id": 9,
+			"startBeat": 78,
+			"speedMult": 2,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 10,
+			"startBeat": 84,
+			"speedMult": 2,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				1,
+				0,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 11,
+			"startBeat": 92,
+			"speedMult": 1,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				0,
+				1,
+				0,
+				1,
+				0
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 12,
+			"startBeat": 104,
+			"speedMult": 1,
+			"type": "Hold",
+			"holdBeats": 3,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "! 长按! 进度条充满就松手!",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 13,
+			"startBeat": 120,
+			"speedMult": 1,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "",
+			"warningLeadBeats": 2
+		},
+		{
+			"id": 14,
+			"startBeat": 132,
+			"speedMult": 2,
+			"type": "Tap",
+			"holdBeats": 0,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "! 即将加速",
+			"warningLeadBeats": 3
+		},
+		{
+			"id": 15,
+			"startBeat": 140,
+			"speedMult": 1,
+			"type": "Hold",
+			"holdBeats": 2,
+			"slotMask": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			],
+			"dynamicMaskChanges": [],
+			"warningText": "! 长按! 进度条充满就松手!",
+			"warningLeadBeats": 2
+		}
+	]
+}
