@@ -5,7 +5,7 @@
   "stars": 5,
   "bpm": 96.0,
   "firstBeatOffsetSec": 0.0,
-  "perfectWindowMs": 75.0,
+  "perfectWindowMs": 125.0,
   "bpmChanges": [
     { "beat": 0.0, "bpm": 96.0 }
   ],
