@@ -34,6 +34,19 @@ void URhythmChartSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 
 FString URhythmChartSubsystem::GetCustomSongsRootDir() const
 {
+	// In packaged builds, FPaths::RootDir() is the folder containing top-level RhythmGame.exe
+	const FString RootSongsDir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::RootDir(), TEXT("CustomSongs")));
+	if (IFileManager::Get().DirectoryExists(*RootSongsDir))
+	{
+		return RootSongsDir;
+	}
+
+	const FString LaunchSongsDir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::LaunchDir(), TEXT("CustomSongs")));
+	if (IFileManager::Get().DirectoryExists(*LaunchSongsDir))
+	{
+		return LaunchSongsDir;
+	}
+
 	const FString ProjectSongsDir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectDir(), TEXT("CustomSongs")));
 	return ProjectSongsDir;
 }
