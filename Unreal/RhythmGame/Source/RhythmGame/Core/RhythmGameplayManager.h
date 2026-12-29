@@ -5,7 +5,7 @@
 #include "Data/RhythmTypes.h"
 #include "RhythmGameplayManager.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnRhythmBeatStep, int32, SlotIndex, bool, bIsHoldPhrase, float, SpeedMult);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnRhythmBeatStep, int32, SlotIndex, bool, bIsHoldPhrase, float, StepDurationSec);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnRhythmSlotMasksUpdated, const TArray<bool>&, SlotMasks, bool, bIsHoldPhrase);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnRhythmJudgeEvent, ERhythmJudgeResult, Result, bool, bWasHold);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnRhythmWarningBanner, const FString&, WarningText, bool, bIsHoldWarning);

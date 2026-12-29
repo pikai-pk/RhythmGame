@@ -50,6 +50,16 @@ void URhythmGameplayHUDWidget::NativeConstruct()
 		HoldRingMID = Img_HoldRing->GetDynamicMaterial();
 		Img_HoldRing->SetVisibility(ESlateVisibility::Collapsed);
 	}
+	PreviewHoldRingMIDs.Init(nullptr, 6);
+	for (int32 i = 0; i < 6; ++i)
+	{
+		PreviewRingAge[i] = -1.0f;
+		if (UImage* RingImg = GetPreviewHoldRingImage(i))
+		{
+			PreviewHoldRingMIDs[i] = RingImg->GetDynamicMaterial();
+			RingImg->SetVisibility(ESlateVisibility::Collapsed);
+		}
+	}
 	if (Img_NeonBG)
 	{
 		NeonBgMID = Img_NeonBG->GetDynamicMaterial();
@@ -129,12 +139,47 @@ UImage* URhythmGameplayHUDWidget::GetBeamImage(int32 Index) const
 	}
 }
 
-void URhythmGameplayHUDWidget::HandleBeatStep(int32 SlotIndex, bool bIsHoldPhrase, float SpeedMult)
+UImage* URhythmGameplayHUDWidget::GetPreviewHoldRingImage(int32 Index) const
+{
+	switch (Index)
+	{
+	case 0: return HoldRing_1;
+	case 1: return HoldRing_2;
+	case 2: return HoldRing_3;
+	case 3: return HoldRing_4;
+	case 4: return HoldRing_5;
+	case 5: return HoldRing_6;
+	default: return nullptr;
+	}
+}
+
+void URhythmGameplayHUDWidget::HandleBeatStep(int32 SlotIndex, bool bIsHoldPhrase, float StepDurationSec)
 {
 	bCurrentPhraseIsHold = bIsHoldPhrase;
 	if (SlotIndex >= 0 && SlotIndex < 7)
 	{
 		SlotFlash[SlotIndex] = 1.0f;
+	}
+
+	// On Hold phrases, every active cue slot (1..6) sweeps a clockwise cyan ring just like the reference game
+	if (bIsHoldPhrase && SlotIndex >= 0 && SlotIndex < 6)
+	{
+		PreviewRingAge[SlotIndex] = 0.0f;
+		PreviewRingDuration[SlotIndex] = FMath::Clamp(StepDurationSec, 0.14f, 0.90f);
+		if (UImage* RingImg = GetPreviewHoldRingImage(SlotIndex))
+		{
+			RingImg->SetVisibility(ESlateVisibility::HitTestInvisible);
+			RingImg->SetRenderOpacity(1.0f);
+			if (!PreviewHoldRingMIDs.IsValidIndex(SlotIndex) || !PreviewHoldRingMIDs[SlotIndex])
+			{
+				PreviewHoldRingMIDs.SetNumZeroed(6);
+				PreviewHoldRingMIDs[SlotIndex] = RingImg->GetDynamicMaterial();
+			}
+			if (PreviewHoldRingMIDs[SlotIndex])
+			{
+				PreviewHoldRingMIDs[SlotIndex]->SetScalarParameterValue(TEXT("Progress"), 0.05f);
+			}
+		}
 	}
 }
 
@@ -142,6 +187,7 @@ void URhythmGameplayHUDWidget::HandleSlotMasksUpdated(const TArray<bool>& SlotMa
 {
 	CachedSlotMasks = SlotMasks;
 	bCurrentPhraseIsHold = bIsHoldPhrase;
+	bActiveSlot7Holding = false;
 
 	for (int32 i = 0; i < 6; ++i)
 	{
@@ -150,6 +196,47 @@ void URhythmGameplayHUDWidget::HandleSlotMasksUpdated(const TArray<bool>& SlotMa
 		{
 			Lbl->SetText(FText::FromString(bVisible ? FString::FromInt(i + 1) : TEXT("×")));
 			Lbl->SetColorAndOpacity(FSlateColor(bVisible ? FLinearColor::White : FLinearColor(0.55f, 0.55f, 0.62f, 1.0f)));
+		}
+
+		// Reset preview hold rings on phrase transition; show faint cyan guide ring on active slots for Hold phrases
+		PreviewRingAge[i] = -1.0f;
+		if (UImage* RingImg = GetPreviewHoldRingImage(i))
+		{
+			if (bIsHoldPhrase && bVisible)
+			{
+				RingImg->SetVisibility(ESlateVisibility::HitTestInvisible);
+				RingImg->SetRenderOpacity(0.32f);
+				if (PreviewHoldRingMIDs.IsValidIndex(i) && PreviewHoldRingMIDs[i])
+				{
+					PreviewHoldRingMIDs[i]->SetScalarParameterValue(TEXT("Progress"), 0.0f);
+				}
+			}
+			else
+			{
+				RingImg->SetVisibility(ESlateVisibility::Collapsed);
+			}
+		}
+	}
+
+	// Show faint cyan target guide ring on Slot 7 throughout a Hold phrase so player anticipates holding
+	if (Img_HoldRing)
+	{
+		if (bIsHoldPhrase)
+		{
+			Img_HoldRing->SetVisibility(ESlateVisibility::HitTestInvisible);
+			Img_HoldRing->SetRenderOpacity(0.45f);
+			if (!HoldRingMID)
+			{
+				HoldRingMID = Img_HoldRing->GetDynamicMaterial();
+			}
+			if (HoldRingMID)
+			{
+				HoldRingMID->SetScalarParameterValue(TEXT("Progress"), 0.0f);
+			}
+		}
+		else
+		{
+			Img_HoldRing->SetVisibility(ESlateVisibility::Collapsed);
 		}
 	}
 }
@@ -197,17 +284,31 @@ void URhythmGameplayHUDWidget::HandleWarningBanner(const FString& WarningText, b
 
 void URhythmGameplayHUDWidget::HandleHoldProgress(bool bIsHolding, float NormalizedProgress)
 {
+	bActiveSlot7Holding = bIsHolding;
 	if (!Img_HoldRing)
 	{
 		return;
 	}
 	if (!bIsHolding)
 	{
-		Img_HoldRing->SetVisibility(ESlateVisibility::Collapsed);
+		if (bCurrentPhraseIsHold)
+		{
+			Img_HoldRing->SetVisibility(ESlateVisibility::HitTestInvisible);
+			Img_HoldRing->SetRenderOpacity(0.45f);
+			if (HoldRingMID)
+			{
+				HoldRingMID->SetScalarParameterValue(TEXT("Progress"), 0.0f);
+			}
+		}
+		else
+		{
+			Img_HoldRing->SetVisibility(ESlateVisibility::Collapsed);
+		}
 		return;
 	}
 
 	Img_HoldRing->SetVisibility(ESlateVisibility::HitTestInvisible);
+	Img_HoldRing->SetRenderOpacity(1.0f);
 	if (!HoldRingMID)
 	{
 		HoldRingMID = Img_HoldRing->GetDynamicMaterial();
@@ -283,6 +384,39 @@ void URhythmGameplayHUDWidget::NativeTick(const FGeometry& MyGeometry, float InD
 		{
 			Beam->SetColorAndOpacity(BeamColor);
 			Beam->SetRenderOpacity(bMasked ? 0.0f : (SlotFlash[i] * 0.88f));
+		}
+
+		// Animate clockwise cyan hold preview rings on Slots 1..6 (0..5)
+		if (i < 6 && PreviewRingAge[i] >= 0.0f)
+		{
+			PreviewRingAge[i] += InDeltaTime;
+			const float Dur = FMath::Max(0.12f, PreviewRingDuration[i]);
+			const float FillAlpha = FMath::Clamp(PreviewRingAge[i] / Dur, 0.0f, 1.0f);
+			const float FadeOutWindow = 0.22f;
+			const float FadeAlpha = (PreviewRingAge[i] <= Dur)
+				? 1.0f
+				: FMath::Clamp(1.0f - (PreviewRingAge[i] - Dur) / FadeOutWindow, 0.0f, 1.0f);
+
+			if (UImage* RingImg = GetPreviewHoldRingImage(i))
+			{
+				if (PreviewHoldRingMIDs.IsValidIndex(i) && PreviewHoldRingMIDs[i])
+				{
+					PreviewHoldRingMIDs[i]->SetScalarParameterValue(TEXT("Progress"), FillAlpha);
+				}
+				if (FadeAlpha <= KINDA_SMALL_NUMBER)
+				{
+					PreviewRingAge[i] = -1.0f;
+					RingImg->SetRenderOpacity(bCurrentPhraseIsHold && !bMasked ? 0.22f : 0.0f);
+					if (!bCurrentPhraseIsHold || bMasked)
+					{
+						RingImg->SetVisibility(ESlateVisibility::Collapsed);
+					}
+				}
+				else
+				{
+					RingImg->SetRenderOpacity(FadeAlpha);
+				}
+			}
 		}
 	}
 

@@ -59,7 +59,13 @@ protected:
 	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UImage> Beam_6;
 	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UImage> Beam_7;
 
-	// Clockwise Cyan Radial Hold Progress Ring on Slot 7
+	// Clockwise Cyan Radial Hold Progress Rings for Slots 1..6 (preview) and Slot 7 (active hold)
+	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UImage> HoldRing_1;
+	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UImage> HoldRing_2;
+	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UImage> HoldRing_3;
+	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UImage> HoldRing_4;
+	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UImage> HoldRing_5;
+	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UImage> HoldRing_6;
 	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UImage> Img_HoldRing;
 
 	// Big Orange Arcade Button (bottom-right) + Back button
@@ -67,7 +73,7 @@ protected:
 	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UButton> Btn_BackToSelect;
 
 private:
-	UFUNCTION() void HandleBeatStep(int32 SlotIndex, bool bIsHoldPhrase, float SpeedMult);
+	UFUNCTION() void HandleBeatStep(int32 SlotIndex, bool bIsHoldPhrase, float StepDurationSec);
 	UFUNCTION() void HandleSlotMasksUpdated(const TArray<bool>& SlotMasks, bool bIsHoldPhrase);
 	UFUNCTION() void HandleJudgeResult(ERhythmJudgeResult Result, bool bWasHold);
 	UFUNCTION() void HandleWarningBanner(const FString& WarningText, bool bIsHoldWarning);
@@ -81,13 +87,18 @@ private:
 	UBorder* GetSlotBorder(int32 Index) const;
 	UTextBlock* GetSlotLabel(int32 Index) const;
 	UImage* GetBeamImage(int32 Index) const;
+	UImage* GetPreviewHoldRingImage(int32 Index) const;
 
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> HoldRingMID;
+	UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> PreviewHoldRingMIDs;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> NeonBgMID;
 
 	TArray<bool> CachedSlotMasks;
 	bool bCurrentPhraseIsHold = false;
+	bool bActiveSlot7Holding = false;
 	float SlotFlash[7] = { 0, 0, 0, 0, 0, 0, 0 };
+	float PreviewRingAge[6] = { -1, -1, -1, -1, -1, -1 };
+	float PreviewRingDuration[6] = { 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f };
 	float JudgePopupAlpha = 0.0f;
 	float BgPulseParam = 0.0f;
 };

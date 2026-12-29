@@ -266,7 +266,7 @@ void URhythmGameplayManager::HandleHitReleased()
 	const FRhythmPhrase& Phrase = CurrentChart.Phrases[ActivePhraseIdx];
 	const double JudgeTime = GetJudgeTimeSec();
 	const double ReleaseTime = CurrentChart.BeatToSeconds(Phrase.GetHoldReleaseBeat());
-	const double ReleaseWindowSec = FMath::Max(0.055, (CurrentChart.PerfectWindowMs * 1.25) / 1000.0);
+	const double ReleaseWindowSec = FMath::Max(0.085, (CurrentChart.PerfectWindowMs * 1.45) / 1000.0);
 	const double AbsDelta = FMath::Abs(JudgeTime - ReleaseTime);
 
 	if (AbsDelta <= ReleaseWindowSec)
@@ -364,19 +364,27 @@ void URhythmGameplayManager::TickComponent(float DeltaTime, ELevelTick TickType,
 				}
 
 				// Fire audio & visual cue for Slots 0..5 if unmasked
+				const double StepDurSec = FMath::Max(0.10, CurrentChart.BeatToSeconds(Phrase.GetSlotBeat(Step + 1)) - StepTime);
 				if (Step < 6)
 				{
 					const bool bVisible = CurrentSlotMask.IsValidIndex(Step) ? CurrentSlotMask[Step] : true;
 					if (bVisible)
 					{
-						Audio->PlaySfx(this, Step == 5 ? ERhythmSfxType::BeatTickAccent : ERhythmSfxType::BeatTick);
-						OnBeatStep.Broadcast(Step, bIsHold, static_cast<float>(Phrase.SpeedMult));
+						if (bIsHold)
+						{
+							Audio->PlaySfx(this, Step == 5 ? ERhythmSfxType::HoldStart : ERhythmSfxType::BeatTickAccent);
+						}
+						else
+						{
+							Audio->PlaySfx(this, Step == 5 ? ERhythmSfxType::BeatTickAccent : ERhythmSfxType::BeatTick);
+						}
+						OnBeatStep.Broadcast(Step, bIsHold, static_cast<float>(StepDurSec));
 					}
 				}
 				else
 				{
 					// Step 6 == Slot 7 visual arrival pulse
-					OnBeatStep.Broadcast(6, bIsHold, static_cast<float>(Phrase.SpeedMult));
+					OnBeatStep.Broadcast(6, bIsHold, static_cast<float>(StepDurSec));
 				}
 			}
 			else
@@ -396,7 +404,7 @@ void URhythmGameplayManager::TickComponent(float DeltaTime, ELevelTick TickType,
 			const float HoldProgress = static_cast<float>(FMath::Clamp((VisualTime - HitTime) / HoldDur, 0.0, 1.0));
 			OnHoldProgressChanged.Broadcast(true, HoldProgress);
 
-			const double ReleaseWindowSec = FMath::Max(0.055, (CurrentChart.PerfectWindowMs * 1.25) / 1000.0);
+			const double ReleaseWindowSec = FMath::Max(0.085, (CurrentChart.PerfectWindowMs * 1.45) / 1000.0);
 			if (JudgeTime > ReleaseTime + ReleaseWindowSec)
 			{
 				ResolveActivePhrase(ERhythmJudgeResult::Miss, true);
