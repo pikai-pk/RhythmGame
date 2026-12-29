@@ -23,7 +23,7 @@
     { "id": 10, "startBeat": 66.0,  "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,0], "dynamicMaskChanges": [{"atStep": 2, "slotIndex": 3, "visible": true}], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 11, "startBeat": 73.0,  "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,0,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 12, "startBeat": 77.0,  "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
-    { "id": 13, "startBeat": 81.0,  "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,0,0,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
+    { "id": 13, "startBeat": 81.0,  "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,0,0,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 14, "startBeat": 85.0,  "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,1], "dynamicMaskChanges": [{"atStep": 1, "slotIndex": 4, "visible": false}], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 15, "startBeat": 89.0,  "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 16, "startBeat": 93.0,  "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,0,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
@@ -46,7 +46,7 @@
     { "id": 31, "startBeat": 165.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
 
     { "id": 32, "startBeat": 170.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,0], "dynamicMaskChanges": [{"atStep": 2, "slotIndex": 5, "visible": true}], "warningText": "", "warningLeadBeats": 0.0 },
-    { "id": 33, "startBeat": 177.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,0,0,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
+    { "id": 33, "startBeat": 177.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,0,1,0,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 34, "startBeat": 181.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 35, "startBeat": 185.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 36, "startBeat": 189.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,0,1,1,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
@@ -61,7 +61,7 @@
     { "id": 44, "startBeat": 226.5, "speedMult": 4.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "! 即将加速", "warningLeadBeats": 2.0 },
     { "id": 45, "startBeat": 229.0, "speedMult": 2.0, "type": "Hold", "holdBeats": 2.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "! 长按! 进度条充满就松手!", "warningLeadBeats": 2.0 },
 
-    { "id": 46, "startBeat": 262.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,0,0,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
+    { "id": 46, "startBeat": 262.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,1,0,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 47, "startBeat": 274.0, "speedMult": 1.0, "type": "Hold", "holdBeats": 2.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "! 长按! 进度条充满就松手!", "warningLeadBeats": 2.0 },
     { "id": 48, "startBeat": 286.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
 

@@ -53,7 +53,7 @@
     { "id": 33, "startBeat": 274.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 34, "startBeat": 282.0, "speedMult": 1.0, "type": "Hold", "holdBeats": 2.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "! 长按! 进度条充满就松手!", "warningLeadBeats": 2.0 },
     { "id": 35, "startBeat": 294.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
-    { "id": 36, "startBeat": 306.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
+    { "id": 36, "startBeat": 302.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 37, "startBeat": 312.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 }
   ]
 }

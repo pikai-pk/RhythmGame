@@ -37,12 +37,12 @@
 
     { "id": 22, "startBeat": 130.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 23, "startBeat": 137.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
-    { "id": 24, "startBeat": 141.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,0,0,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
+    { "id": 24, "startBeat": 141.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,0,0,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 25, "startBeat": 145.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,1], "dynamicMaskChanges": [{"atStep": 1, "slotIndex": 4, "visible": false}], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 26, "startBeat": 149.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,0,1,1,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 27, "startBeat": 153.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 28, "startBeat": 157.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
-    { "id": 29, "startBeat": 161.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,0,0,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
+    { "id": 29, "startBeat": 161.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,0,1,0,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 30, "startBeat": 165.0, "speedMult": 2.0, "type": "Hold", "holdBeats": 2.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "! 长按! 进度条充满就松手!", "warningLeadBeats": 2.0 },
     { "id": 31, "startBeat": 173.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
 
@@ -71,7 +71,7 @@
     { "id": 52, "startBeat": 266.5, "speedMult": 4.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 53, "startBeat": 269.5, "speedMult": 4.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
 
-    { "id": 54, "startBeat": 274.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,0,0,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
+    { "id": 54, "startBeat": 274.0, "speedMult": 1.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,1,0,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 55, "startBeat": 285.0, "speedMult": 2.0, "type": "Hold", "holdBeats": 2.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "! 长按! 进度条充满就松手!", "warningLeadBeats": 2.0 },
     { "id": 56, "startBeat": 293.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,0,1,0,1,0], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
     { "id": 57, "startBeat": 297.0, "speedMult": 2.0, "type": "Tap",  "holdBeats": 0.0, "slotMask": [1,1,1,1,1,1], "dynamicMaskChanges": [], "warningText": "", "warningLeadBeats": 0.0 },
