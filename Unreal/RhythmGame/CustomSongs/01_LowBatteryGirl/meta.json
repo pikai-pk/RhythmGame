@@ -1,11 +1,11 @@
 {
   "songId": "01_LowBatteryGirl",
-  "title": "1% Low Battery Girl (I Need a Charge)",
-  "artist": "Custom Level 01",
-  "audioFile": "audio.mp3",
+  "title": "1% Battery Girl 低电量女孩",
+  "artist": "ChiliChill / 三Z-STUDIO / HOYO-MiX",
+  "audioFile": "ChiliChill乐团,三Z-STUDIO,HOYO-MiX - 1% Battery Girl 低电量女孩.mp3",
   "coverFile": "cover.png",
-  "bpm": 124.0,
-  "durationSec": 78.0,
+  "bpm": 93.0,
+  "durationSec": 208.55,
   "easyStars": 2,
   "hardStars": 5
 }

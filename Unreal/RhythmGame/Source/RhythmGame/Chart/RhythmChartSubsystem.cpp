@@ -235,7 +235,7 @@ bool URhythmChartSubsystem::ParseMetaFile(const FString& SongFolder, FRhythmSong
 		}
 	}
 
-	// Auto-detect audio.mp3 or audio.wav if meta didn't point to an existing file
+	// Auto-detect audio.mp3, audio.wav, or any *.mp3 / *.wav in the song folder
 	if (OutMeta.AudioFilePath.IsEmpty() || !FPaths::FileExists(OutMeta.AudioFilePath))
 	{
 		const FString Mp3Path = FPaths::Combine(SongFolder, TEXT("audio.mp3"));
@@ -247,6 +247,19 @@ bool URhythmChartSubsystem::ParseMetaFile(const FString& SongFolder, FRhythmSong
 		else if (FPaths::FileExists(WavPath))
 		{
 			OutMeta.AudioFilePath = WavPath;
+		}
+		else
+		{
+			TArray<FString> FoundAudio;
+			IFileManager::Get().FindFiles(FoundAudio, *FPaths::Combine(SongFolder, TEXT("*.mp3")), true, false);
+			if (FoundAudio.Num() == 0)
+			{
+				IFileManager::Get().FindFiles(FoundAudio, *FPaths::Combine(SongFolder, TEXT("*.wav")), true, false);
+			}
+			if (FoundAudio.Num() > 0)
+			{
+				OutMeta.AudioFilePath = FPaths::Combine(SongFolder, FoundAudio[0]);
+			}
 		}
 	}
 	OutMeta.bAudioFileExists = !OutMeta.AudioFilePath.IsEmpty() && FPaths::FileExists(OutMeta.AudioFilePath);

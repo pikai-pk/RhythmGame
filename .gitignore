@@ -92,3 +92,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local custom audio files (keep repo lightweight; charts & meta stay tracked)
+**/CustomSongs/**/*.mp3
+**/CustomSongs/**/*.wav
